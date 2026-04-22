@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Redbaez Creds — for Collinson · 21 April 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Barlow+Condensed:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --black:#0a0a0a; --ink:#140205; --burg:#140205;
+  --red:#FF3333; --red2:#C8102E;
+  --white:#fff; --off:#f5f5f5;
+  --mg:#888; --lg:#bbb; --xl:#e0e0e0;
+  --gold:#C9A961;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{font-family:'Inter',sans-serif;background:#444;color:var(--black);}
+.deck{display:flex;flex-direction:column;align-items:center;padding:40px 0;gap:20px;}
+.slide{
+  width:1280px;height:720px;background:var(--white);position:relative;overflow:hidden;
+  box-shadow:0 16px 48px rgba(0,0,0,.4);
+}
+
+/* Cover */
+.slide.cover{background:var(--ink);color:var(--white);padding:72px 92px;display:flex;flex-direction:column;justify-content:space-between;}
+.slide.cover::before{content:'';position:absolute;top:0;left:0;bottom:0;width:10px;background:var(--red);}
+.cover .eyebrow{font-size:13px;letter-spacing:4px;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:30px;}
+.cover .title{font-family:'Barlow Condensed',sans-serif;font-size:96px;font-weight:900;line-height:.92;letter-spacing:-.015em;}
+.cover .title span{color:var(--red);}
+.cover .sub{font-size:20px;color:var(--lg);margin-top:28px;max-width:960px;line-height:1.5;}
+.cover .footer{display:flex;justify-content:space-between;align-items:flex-end;font-size:13px;color:#888;border-top:1px solid #330a0d;padding-top:18px;}
+.cover .footer strong{color:var(--white);font-weight:600;}
+
+/* Content */
+.slide.content{padding:64px 88px;display:flex;flex-direction:column;background:var(--white);}
+.slide-tag{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--red2);font-weight:700;margin-bottom:10px;}
+.slide-h{font-family:'Barlow Condensed',sans-serif;font-size:54px;font-weight:900;line-height:.95;margin-bottom:20px;color:var(--black);}
+.slide-h span{color:var(--red2);}
+.slide-lead{font-size:18px;line-height:1.5;color:#333;max-width:1100px;margin-bottom:20px;}
+.slide-lead strong{color:var(--black);font-weight:600;}
+
+/* Two column */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:32px;flex:1;}
+.col h4{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:800;margin-bottom:10px;color:var(--black);}
+.col p{font-size:14px;line-height:1.55;color:#333;margin-bottom:8px;}
+.col p strong{color:var(--black);font-weight:600;}
+.col ul{list-style:none;padding:0;margin-top:6px;}
+.col li{font-size:14px;line-height:1.4;color:#333;padding:6px 0 6px 18px;border-bottom:1px solid #eee;position:relative;}
+.col li:last-child{border-bottom:none;}
+.col li::before{content:'';position:absolute;left:0;top:14px;width:10px;height:2px;background:var(--red2);}
+.col li strong{color:var(--black);}
+
+/* Bio slide */
+.bio{display:grid;grid-template-columns:160px 1fr;gap:26px;align-items:start;flex:1;margin-top:8px;}
+.bio .avatar{background:var(--ink);color:var(--red);font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:68px;text-align:center;padding:38px 0;line-height:.9;border-left:6px solid var(--red);}
+.bio .avatar .role{display:block;font-family:'Inter',sans-serif;font-weight:600;color:var(--lg);font-size:11px;letter-spacing:2px;text-transform:uppercase;margin-top:10px;}
+.bio .body p{font-size:15px;line-height:1.55;color:#333;margin-bottom:10px;}
+.bio .body p strong{color:var(--black);font-weight:600;}
+.bio .highlights{margin-top:10px;}
+.bio .highlight-row{display:flex;gap:12px;margin-bottom:8px;align-items:flex-start;}
+.bio .hmark{font-family:'Barlow Condensed',sans-serif;font-weight:900;color:var(--red2);font-size:18px;flex-shrink:0;line-height:1.3;min-width:30px;}
+.bio .htext{font-size:13.5px;line-height:1.5;color:#333;}
+.bio .htext strong{color:var(--black);}
+
+/* Method — 5 phase strip */
+.phases{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:12px;flex:1;align-content:start;}
+.phase{background:var(--off);border-top:3px solid var(--red2);padding:18px 16px;}
+.phase .num{font-family:'Barlow Condensed',sans-serif;font-size:36px;font-weight:900;color:var(--red2);line-height:1;}
+.phase h5{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:800;margin:6px 0 4px;color:var(--black);}
+.phase .wk{font-size:10px;font-weight:700;color:var(--mg);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;}
+.phase p{font-size:12px;line-height:1.5;color:#333;}
+
+/* Proof — client cards */
+.proof{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;flex:1;margin-top:6px;}
+.client{background:var(--white);border:1px solid #e5e5e5;border-left:4px solid var(--red2);padding:22px 24px;display:flex;flex-direction:column;}
+.client h4{font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:800;color:var(--black);margin-bottom:2px;}
+.client .size{font-size:11px;font-weight:700;color:var(--red2);letter-spacing:1px;text-transform:uppercase;margin-bottom:10px;}
+.client .what{font-size:13px;line-height:1.55;color:#333;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid #f0f0f0;}
+.client .delivered{display:flex;flex-direction:column;gap:4px;margin-top:auto;}
+.client .delivered-item{font-size:12px;color:#333;line-height:1.5;padding-left:16px;position:relative;}
+.client .delivered-item::before{content:'✓';position:absolute;left:0;color:var(--red2);font-weight:900;}
+.client .delivered-item strong{color:var(--black);}
+.client .hero-stat{background:var(--ink);color:var(--white);padding:10px 14px;margin-top:10px;border-left:3px solid var(--red);}
+.client .hero-stat .n{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:900;color:var(--red);line-height:1;}
+.client .hero-stat .l{font-size:11px;color:var(--xl);margin-top:2px;}
+
+/* Bridge slide */
+.bridge{display:grid;grid-template-columns:1fr 1fr;gap:28px;flex:1;margin-top:8px;}
+.bridge-col{display:flex;flex-direction:column;gap:12px;}
+.bridge-col h4{font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:800;color:var(--black);margin-bottom:6px;border-bottom:2px solid var(--red2);padding-bottom:6px;}
+.bridge-row{display:flex;gap:12px;align-items:flex-start;padding:10px 0;}
+.bridge-row .bn{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:900;color:var(--red2);min-width:28px;}
+.bridge-row p{font-size:13.5px;line-height:1.5;color:#333;}
+.bridge-row p strong{color:var(--black);}
+
+/* Ask / close */
+.slide.ask{background:var(--ink);color:var(--white);padding:64px 88px;display:flex;flex-direction:column;justify-content:center;}
+.slide.ask::before{content:'';position:absolute;top:0;left:0;bottom:0;width:10px;background:var(--red);}
+.ask .tag{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:16px;}
+.ask .big{font-family:'Barlow Condensed',sans-serif;font-size:76px;font-weight:900;line-height:.98;}
+.ask .big span{color:var(--red);}
+.ask .offer{background:#230409;border-left:4px solid var(--red);padding:22px 28px;margin-top:36px;}
+.ask .offer-lbl{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--red);font-weight:700;margin-bottom:8px;}
+.ask .offer-txt{font-size:19px;line-height:1.5;color:var(--xl);}
+.ask .offer-txt strong{color:var(--white);font-weight:600;}
+.ask .meta{display:flex;justify-content:space-between;align-items:flex-end;margin-top:44px;font-size:13px;color:#888;}
+.ask .meta strong{color:var(--white);font-weight:600;}
+.ask .contact{font-size:16px;color:var(--xl);}
+.ask .contact strong{color:var(--white);}
+
+@media print{
+  html,body{background:white;}
+  .deck{padding:0;gap:0;}
+  .slide{box-shadow:none;page-break-after:always;width:100vw;height:100vh;}
+  .slide:last-child{page-break-after:auto;}
+}
+@page{size:1280px 720px;margin:0;}
+</style>
+</head>
+<body>
+
+<div class="deck">
+
+  <!-- SLIDE 1: COVER -->
+  <div class="slide cover">
+    <div>
+      <div class="eyebrow">Redbaez credentials · prepared for Collinson · April 2026</div>
+      <div class="title">Strategy<br>that builds<br><span>its own tools.</span></div>
+      <div class="sub">Redbaez is an AI partner for ambitious brands and agencies. Two operators with 42 years between them at the companies that shaped the media and creative industries, now building the AI operating system for the next generation of them.</div>
+    </div>
+    <div class="footer">
+      <div>Prepared for <strong>Stephen Gilbert</strong>, Collinson Group · Wed 22 April 2026</div>
+      <div><strong>REDBAEZ</strong> · Master AI. Kill grunt work. Stay human.</div>
+    </div>
+  </div>
+
+  <!-- SLIDE 2: REDBAEZ IN ONE SLIDE -->
+  <div class="slide content">
+    <div class="slide-tag">Slide 2 of 8 · What Redbaez is</div>
+    <h2 class="slide-h">A small firm that builds <span>the working tool</span>, not the slide that describes it.</h2>
+    <div class="slide-lead">Most AI consultancies tell you what to do. Redbaez builds it during the audit week and has it running by week two. Two partners. A network. A documented method. A product suite (AIDEN) that the client work feeds into and the product work hardens.</div>
+    <div class="two-col">
+      <div class="col">
+        <h4>What we do</h4>
+        <ul>
+          <li><strong>Audit.</strong> A week inside your workflows, mapping where hours go and what AI could actually do about it.</li>
+          <li><strong>Build.</strong> Custom Claude skills, AIDEN modules, n8n workflows. Deployed, not demoed.</li>
+          <li><strong>Train.</strong> Weekly sessions until your team stops asking "can it do this?" and starts asking "what's next?"</li>
+          <li><strong>Measure.</strong> Baseline in week 1. ROI in month 4. Asserted numbers are useless; we show the before and after.</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h4>What makes it different</h4>
+        <ul>
+          <li><strong>Prototype as pitch.</strong> We don't pitch ideas. We build them during the audit and show working output by week 2.</li>
+          <li><strong>Built for one, sold to all.</strong> Tools built for Client A feed AIDEN and become available (with permission) to future clients. Everyone compounds.</li>
+          <li><strong>Team fluency before automation.</strong> We don't automate people out. We teach them what AI is for, then build them the tools they want.</li>
+          <li><strong>Phantom System</strong>, not prompts. 421 AI personas with worldviews, written by a 10-year screenwriter. The reason AIDEN's output doesn't sound like AI.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3: CHRIS -->
+  <div class="slide content">
+    <div class="slide-tag">Slide 3 of 8 · Chris Maples · Partner</div>
+    <h2 class="slide-h">33 years leading commercial and new business teams <span>through exactly the situation Collinson is in.</span></h2>
+    <div class="bio">
+      <div class="avatar">
+        CM
+        <span class="role">Chris<br>Maples</span>
+      </div>
+      <div class="body">
+        <p>Channel 4. Bauer. Aquantive. Microsoft Advertising. Spotify. MetFilm Group. AutoTrader. Now Redbaez. Every role has been about leading a commercial or new business team through a transition: a legacy model under pressure, a category being redefined, a merger that needed landing, or a proposition that didn't exist yet. Stephen described Collinson's consulting arm on 16 April. Every one of those patterns is a pattern Chris has already run.</p>
+        <div class="highlights">
+          <div class="highlight-row"><span class="hmark">01</span><span class="htext"><strong>Legacy model facing obsolescence — the AutoTrader turnaround.</strong> Three and a half years restructuring AutoTrader's advertising business around an Insight and Data proposition as the classifieds model came under digital pressure. Delivered YoY market share growth through Covid and the semiconductor shortage. <em>The same pattern Collinson's consulting arm is in now.</em></span></div>
+          <div class="highlight-row"><span class="hmark">02</span><span class="htext"><strong>New business team with nothing to sell — built from zero.</strong> VP Europe at Spotify (2011–2015). Grew ad revenue 4× in four years. Led a 100-strong commercial team across 18 markets. Launched 12 of those markets (Germany, Italy, Turkey) when the product hadn't been sold there yet. <em>Stephen said "I'm a commercial salesperson with nothing to sell." This is the playbook for that.</em></span></div>
+          <div class="highlight-row"><span class="hmark">03</span><span class="htext"><strong>Integrating a consultancy into a product business — the $6.2bn Aquantive deal.</strong> UK MD during the Microsoft acquisition of Aquantive. Led the 12-month integration into Microsoft Advertising. Then ran the 200-person UK team to three years of double-digit growth. <em>The exact pattern Collinson is facing as ICLP, Latitude, and Welcome Real Time consolidate into one brand.</em></span></div>
+          <div class="highlight-row"><span class="hmark">04</span><span class="htext"><strong>Commercial discipline for a creative-led business — MetFilm CEO.</strong> Raised £3.5m as CEO. Launched two new revenue lines (MetFilm Creative, MetFilm Futures). Restructured a creative-first company around commercial targets without losing the creative IP. <em>Collinson's consulting arm is a knowledge-rich, undermonetised asset — same shape.</em></span></div>
+          <div class="highlight-row"><span class="hmark">05</span><span class="htext"><strong>Senior access and public credibility.</strong> 2,300+ senior-level UK media, tech, and advertising connections. Hosts the Nabs "Stranger than Summer" charity night. Speaker at Oxford, LBS, St Andrews. BBC Radio 4, CNBC, Bloomberg. <em>Phase 2 Collinson productisation lives or dies on commercial relationships — this is the network.</em></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 4: TOM -->
+  <div class="slide content">
+    <div class="slide-tag">Slide 4 of 8 · Tom Hyde · Partner</div>
+    <h2 class="slide-h">9 years inside Meta's agency engine, <span>10 years writing characters for screen.</span></h2>
+    <div class="bio">
+      <div class="avatar" style="background:var(--ink);color:var(--gold);border-left-color:var(--gold);">
+        TH
+        <span class="role" style="color:var(--gold);">Tom<br>Hyde</span>
+      </div>
+      <div class="body">
+        <p>Spent 9 years at Meta running creative agency partnerships across ANZ — built the training programs that taught agencies how to make Meta's ad platform work. Before that: a decade as a screenwriter (Let's Be Frank, Long Pig, Crush, Matt Holt at United Agents). The screenwriting is why AIDEN's phantoms feel like characters, not prompts.</p>
+        <div class="highlights">
+          <div class="highlight-row"><span class="hmark">01</span><span class="htext"><strong>Meta, 9 years.</strong> Knows the measurement, optimisation, and loyalty-adjacent commercial layers from the inside of the company that invented them at scale.</span></div>
+          <div class="highlight-row"><span class="hmark">02</span><span class="htext"><strong>110+ AI tools deployed across four agencies</strong> in 18 months. Mother London (200 people), Uncommon Creative Studio (223 people), Monigle (US), Alt/Shift.</span></div>
+          <div class="highlight-row"><span class="hmark">03</span><span class="htext"><strong>Inventor of the Phantom System.</strong> 421 AI personas with worldviews, cultivated from agency-specific documents and interviews. The technology underneath AIDEN Colleague, live at colleague.aiden.services.</span></div>
+          <div class="highlight-row"><span class="hmark">04</span><span class="htext"><strong>Full-stack operator.</strong> Strategy, design, software engineering, delivery. Builds in Claude Code, n8n, Next.js, Supabase, Railway. Currently shipping six AIDEN SaaS products.</span></div>
+          <div class="highlight-row"><span class="hmark">05</span><span class="htext"><strong>Screenwriter's DNA.</strong> Why AIDEN's personas have blind spots, memory, and the ability to disagree — not "persona prompts" that drift. It's the difference between a character and a cardboard cutout.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 5: THE METHOD (was 6) -->
+  <div class="slide content">
+    <div class="slide-tag">Slide 5 of 8 · How we work</div>
+    <h2 class="slide-h">A five-phase sequence, <span>16 weeks, measurable compounding gains.</span></h2>
+    <div class="slide-lead">Run five times now, with Mother London, Uncommon, Alt-Shift, Monigle, and Emotive. The sequence is identical. The tools change because each agency is different.</div>
+    <div class="phases">
+      <div class="phase">
+        <div class="num">01</div>
+        <h5>Audit</h5>
+        <div class="wk">Weeks 1–2</div>
+        <p>Shadow your operators. Walk the workflows. Grind Map, Capability Map, First-90 Playbook with three quick wins scoped.</p>
+      </div>
+      <div class="phase">
+        <div class="num">02</div>
+        <h5>Blueprint</h5>
+        <div class="wk">Weeks 3–4</div>
+        <p>Workshop with leadership. 4-month week-by-week build plan. Signed SOW. Tool-stack recommendation.</p>
+      </div>
+      <div class="phase">
+        <div class="num">03</div>
+        <h5>Transformation</h5>
+        <div class="wk">Weeks 5–12</div>
+        <p>Custom Claude skills. AIDEN modules. n8n workflows. Weekly training. Tom embedded 1–2 days/week. 8–15 tools in daily use by end.</p>
+      </div>
+      <div class="phase">
+        <div class="num">04</div>
+        <h5>Compounding</h5>
+        <div class="wk">Weeks 13–16</div>
+        <p>Measure the before/after. Automate what's earned trust. ROI report. Expansion path. Case study.</p>
+      </div>
+      <div class="phase">
+        <div class="num">05</div>
+        <h5>Evolution</h5>
+        <div class="wk">Ongoing</div>
+        <p>Monthly check-in. New capabilities briefed the week they ship. On-demand skill builds in 1–2 days. Platform upgrades via AIDEN.</p>
+      </div>
+    </div>
+    <div style="background:var(--off);border-left:4px solid var(--red2);padding:12px 20px;margin-top:18px;font-size:13px;color:#333;line-height:1.5;"><strong>Typical benchmarks we've hit:</strong> 40% production time cut · brand guidelines 3 days to 3 hours · persona workshops 2 weeks to 2 hours · 80–120 hours a week saved across a 200-person agency.</div>
+  </div>
+
+  <!-- SLIDE 6: PROOF (was 7) -->
+  <div class="slide content">
+    <div class="slide-tag">Slide 6 of 8 · Live proof</div>
+    <h2 class="slide-h">The work, <span>with names and numbers.</span></h2>
+    <div class="proof">
+      <div class="client">
+        <h4>Mother London</h4>
+        <div class="size">200 people · London's flagship creative agency</div>
+        <div class="what">Agency-wide AI transformation. Brand compliance automation. SOW Writer with Google Docs version control. Production Scoping Tool. AI Tool Governance Portal. Strategy Skills for Omar's team.</div>
+        <div class="delivered">
+          <div class="delivered-item"><strong>33 Claude skills</strong> across strategy, creative review, and production</div>
+          <div class="delivered-item">Brand guidelines: 3 days to 3 hours</div>
+          <div class="delivered-item">Day rate GBP 1,500 — embedded weekly</div>
+        </div>
+        <div class="hero-stat">
+          <div class="n">80–120</div>
+          <div class="l">hours a week saved across the agency</div>
+        </div>
+      </div>
+
+      <div class="client">
+        <h4>Uncommon Creative Studio</h4>
+        <div class="size">223 people · Campaign's Agency of the Year (multiple years)</div>
+        <div class="what">Department-by-department transformation. Brief Sharpener, Competitive Audit, Ad Finder skills. Commercial Dashboard (285 tests, 6 pages). Drive RAG. Float integration. Google Sheets MCP.</div>
+        <div class="delivered">
+          <div class="delivered-item"><strong>Live Commercial Dashboard</strong> on Railway, Sian confirmed "looks great"</div>
+          <div class="delivered-item">Ipek's Brief Sharpener: now the team's #1 tool</div>
+          <div class="delivered-item">GBP 42k engagement, Apr–Jul 2026</div>
+        </div>
+        <div class="hero-stat">
+          <div class="n">11%</div>
+          <div class="l">of Uncommon's capacity now on AI-augmented workflows</div>
+        </div>
+      </div>
+
+      <div class="client">
+        <h4>Alt/Shift</h4>
+        <div class="size">Australia's most AI-powered PR agency</div>
+        <div class="what">Culture Wire (the product that became AIDEN Listen). Jaecoo asset tracker. Post-production asset tracking tool (AUD 12k build). Traffic management dashboard. Monthly retainer.</div>
+        <div class="delivered">
+          <div class="delivered-item"><strong>Culture Wire productised</strong> into AIDEN Listen (live SaaS)</div>
+          <div class="delivered-item">AUD 4,400/month retainer, 52k/year</div>
+          <div class="delivered-item">Reference account — "my best sales person" (Elly)</div>
+        </div>
+        <div class="hero-stat">
+          <div class="n">1:1 ratio</div>
+          <div class="l">client tool built, product launched — Culture Wire to Listen</div>
+        </div>
+      </div>
+
+      <div class="client">
+        <h4>Monigle · Emotive · Longevity Brand</h4>
+        <div class="size">US brand consultancy · AU creative · AU DTC launch (current)</div>
+        <div class="what">PPTX skill for Monigle's 150-person growth team. Providence JV Brand Risk Tool (n8n). Emotive AI transformation partnership. Longevity Brand's TGA-approved NMN launch (Shopify + paid social + Klaviyo, AUD 30k package).</div>
+        <div class="delivered">
+          <div class="delivered-item"><strong>4 active engagements</strong>, all live, all shipping</div>
+          <div class="delivered-item">Full-stack delivery: design → build → measure</div>
+          <div class="delivered-item">Every tool feeds AIDEN product development</div>
+        </div>
+        <div class="hero-stat">
+          <div class="n">110+</div>
+          <div class="l">AI tools shipped across the four named agencies</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 7: WHY THIS MATTERS FOR COLLINSON (was 8) -->
+  <div class="slide content">
+    <div class="slide-tag">Slide 7 of 8 · Why this matters for Collinson</div>
+    <h2 class="slide-h">Your situation, <span>our experience, matched.</span></h2>
+    <div class="bridge">
+      <div class="bridge-col">
+        <h4>What you said on 16 April</h4>
+        <div class="bridge-row"><span class="bn">01</span><p><strong>"Consulting business will be obsolete within 24 months if we don't invest."</strong> You're running a turnaround inside a profitable group — the scale of the group buys you the time, but the category is moving fast.</p></div>
+        <div class="bridge-row"><span class="bn">02</span><p><strong>"$500k a year on marketing and BD in a dead model."</strong> You're looking for where to redirect budget into foundations that compound.</p></div>
+        <div class="bridge-row"><span class="bn">03</span><p><strong>"I'm a commercial salesperson with nothing to sell."</strong> The signal-to-proposal pipeline needs to become the product.</p></div>
+        <div class="bridge-row"><span class="bn">04</span><p><strong>"Bronze standard delivery, Collinson AI only, subscription model."</strong> You're already thinking productisation — Phase 1 is the foundation of a platform play, not a consulting project.</p></div>
+      </div>
+      <div class="bridge-col">
+        <h4>Why Redbaez fits this exact shape</h4>
+        <div class="bridge-row"><span class="bn">01</span><p><strong>Chris ran AutoTrader's turnaround</strong> restructuring around an Insight-and-Data proposition through Covid. He has done the "legacy model facing obsolescence" work. Same pattern.</p></div>
+        <div class="bridge-row"><span class="bn">02</span><p><strong>Tom shipped 110+ AI tools</strong> to agencies in 18 months. Redirecting budget into foundations is what every client has done. The return path is documented.</p></div>
+        <div class="bridge-row"><span class="bn">03</span><p><strong>The Phase 1 three-workstream build</strong> (Signal Intelligence + Proposal Engine + Health Check) is the pattern Tom has run at Uncommon's Commercial Dashboard and Alt-Shift's Jaecoo tracker — operational tools that drive commercial outcomes.</p></div>
+        <div class="bridge-row"><span class="bn">04</span><p><strong>"Built for one, sold to all."</strong> Collinson becomes the reference client. Phase 1 becomes the Collinson Loyalty AI platform — licensable to other loyalty players. The IP split we've agreed protects this.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 8: THE PAIR IN PRACTICE (moved from 5, now before close) -->
+  <div class="slide content">
+    <div class="slide-tag">Slide 8 of 8 · The pair in practice</div>
+    <h2 class="slide-h">Commercial operator and AI operator, <span>working the same problem.</span></h2>
+    <div class="slide-lead">Most AI partners are either agency-side veterans who can't build or full-stack engineers who haven't sat in a boardroom. Redbaez is both, together on every engagement. That shows up in how the work actually runs.</div>
+    <div class="two-col" style="align-items:start;">
+      <div class="col">
+        <h4>What the partnership looks like in a week</h4>
+        <ul>
+          <li><strong>Chris is your day-to-day contact.</strong> With you through the whole engagement, first call to final review. Experience in the room, not just on a deck.</li>
+          <li><strong>Tom shapes the build.</strong> Technical scoping, the Grind Map, the tools that go live by end of week two.</li>
+          <li><strong>Both in the workshops.</strong> One pair of eyes on commercial outcomes, one on what's actually possible to ship.</li>
+          <li><strong>Both on the steering group.</strong> Monthly ROI reviews, expansion conversations, course corrections.</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h4>Why this matters for Collinson specifically</h4>
+        <ul>
+          <li>Phase 1 crosses commercial and technical territory — the signal engine is a business question, the build is an engineering one. You need both.</li>
+          <li>Chris lives in the UK time zone, the Collinson office, the London agency network. Tom runs live engagements from Australia with UK and US clients daily.</li>
+          <li>When the Phase 2 productisation conversation opens — Bronze delivery, subscription model — you already have the commercial partner who has done this before at Spotify, Microsoft, and MetFilm.</li>
+        </ul>
+      </div>
+    </div>
+    <div style="background:var(--off);border-left:4px solid var(--red2);padding:14px 22px;margin-top:16px;font-size:14px;color:#333;line-height:1.5;"><strong style="color:var(--red2);">From the 16 April briefing:</strong> <em>"I am hen's teeth. There are lots of AI consultants but not many who understand the business side."</em> That's the shape of Redbaez. One engagement, two operators, both in the room.</div>
+  </div>
+
+  <!-- SLIDE 9 (optional ask close) -->
+  <div class="slide ask">
+    <div class="tag">Close</div>
+    <div class="big">You've done the work.<br><span>We've done the build.</span></div>
+    <div class="offer">
+      <div class="offer-lbl">What the Wed 22 April call unlocks</div>
+      <div class="offer-txt">
+        Phase 1 scope confirmed. Three workstreams — <strong>Signal Intelligence, Proposal Engine, Loyalty Health Check</strong>. GBP 75,000 across 12 weeks. Kickoff week of 28 April, so the first tranche lands before Collinson's 30 April year-end. Redlined SOW to you within 48 hours. You sign it, Phase 1 starts.
+      </div>
+    </div>
+    <div class="meta">
+      <div class="contact">Chris Maples · Tom Hyde · Redbaez<br>chrism@redbaez.com · tomh@redbaez.com</div>
+      <div><strong>REDBAEZ</strong> · redbaez.com</div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
